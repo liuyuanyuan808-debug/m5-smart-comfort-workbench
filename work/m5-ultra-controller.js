@@ -116,7 +116,7 @@
       .mcv-native-nav-v4{height:72px!important;padding:14px 4% 8px!important;grid-template-columns:44px minmax(0,1fr) 44px!important}
       .mcv-native-nav-v4 h2{font-size:16px!important}
       .mcv-native-icon-button-v4,.mcv-native-tools-v4{width:44px!important;height:44px!important}
-      .mcv-native-device-v4{left:4%!important;right:4%!important;top:126px!important;bottom:14px!important}
+      .mcv-native-device-v4{left:4%!important;right:4%!important;top:116px!important;bottom:24px!important}
       .mcv-native-pump-v4{transform:scale(.5)!important}
       .mcv-page-content{margin:0 4%!important;padding:14px 0 calc(96px + env(safe-area-inset-bottom,0px))!important;gap:14px!important}
       .mcv-control-panel{gap:14px!important}
