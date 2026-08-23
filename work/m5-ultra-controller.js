@@ -506,11 +506,7 @@ function enhancePrecheck() {
         status.classList.remove("is-ramping", "is-active");
         actions.classList.remove("is-ramping");
       }
-      if (previewState === "idle") {
-        status.textContent = "未启动";
-        copy.textContent = "启动吸奶后可设置舒适档位";
-        meta.textContent = "吸乳模式下，约 1 分钟完成左右侧校准";
-      } else if (previewState === "started") {
+      if (previewState === "started") {
         status.textContent = "待设置";
         copy.textContent = "已进入吸乳模式";
         meta.textContent = "找到有力度但不疼的左右侧档位";
@@ -623,7 +619,7 @@ function enhancePrecheck() {
 
     win.__showComfortCardStateV1 = state => {
       const previewState = ["idle", "started", "saved"].includes(state) ? state : "";
-      if (previewState) doc.body.dataset.mczComfortCardPreview = previewState;
+      if (previewState === "started" || previewState === "saved") doc.body.dataset.mczComfortCardPreview = previewState;
       else delete doc.body.dataset.mczComfortCardPreview;
       if (previewState === "saved") {
         safeWrite(PROFILE_KEY, { deviceId:"workbench-preview", phase:"expression", leftLevel:4, rightLevel:5, status:"candidate", comfortableConfirmations:0, lastValidatedAt:new Date().toISOString(), version:2 });
@@ -639,10 +635,17 @@ function enhancePrecheck() {
       doc.body.removeAttribute("data-mcz-expression-dismissed");
       const entry = doc.getElementById("comfortEntry");
       const placeholder = doc.getElementById("comfortPlaceholder");
-      if (entry) entry.hidden = false;
-      if (placeholder) placeholder.hidden = true;
       syncComfortCards();
       syncComfortSurfaceVisibility();
+      if (previewState === "idle") {
+        keepComfortCardVisible = false;
+        doc.body.dataset.mczComfortHidden = "Idle";
+        if (entry) entry.hidden = true;
+        if (placeholder) placeholder.hidden = true;
+      } else {
+        if (entry) entry.hidden = false;
+        if (placeholder) placeholder.hidden = true;
+      }
     };
 
     // A direct adjustment on either underlying level control always takes

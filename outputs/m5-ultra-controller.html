@@ -161,7 +161,7 @@
           <div class="doc-fact"><span>进入前提</span><strong id="docPrecondition"></strong></div>
         </div>
         <section class="doc-section"><h3>实现效果 <span>EXPECTED RESULT</span></h3><p id="docGoal"></p><div class="doc-flow" id="docFlow"></div></section>
-        <section class="doc-section"><h3>状态与展示文案 <span>STATE & COPY</span></h3><div class="copy-table" id="docCopies"></div></section>
+        <section class="doc-section" id="docCopiesSection"><h3>状态与展示文案 <span>STATE & COPY</span></h3><div class="copy-table" id="docCopies"></div></section>
         <section class="doc-section"><h3>需求交互 <span>INTERACTION</span></h3><ul class="doc-list" id="docInteractions"></ul></section>
         <section class="doc-section"><h3>边界与异常 <span>EDGE CASES</span></h3><ul class="doc-list" id="docBoundaries"></ul></section>
       </div>
@@ -346,7 +346,7 @@
       });
     }, { once: true });
   </script>
-<script src="../work/m5-ultra-controller.js?v=20260823-device-clearance-v1"></script>
+<script src="../work/m5-ultra-controller.js?v=20260823-idle-no-card-v1"></script>
 <script>
   /* The legacy calibration modal assumes the pre-design-system card markup.
      Handle its exit action before that stale synchronisation code runs. */
@@ -792,20 +792,16 @@
         acceptance:['三种节奏、双侧/分开和 1–9 档边界均可重复操作。','启动后模式、左右档位与运行中页面展示完全一致。','设备断开态不可启动，恢复连接后可沿用断开前设置。']
       },
       cardIdle: {
-        index:"03.1", type:"卡片状态", title:"舒适档位卡片 · 未启动", id:"M5-C-03-01", module:"舒适档位卡片",
+        index:"03.1", type:"页面状态", title:"吸乳模式 · 未启动", id:"M5-C-03-01", module:"吸乳参数设置",
         precondition:"双侧设备已连接，当前吸奶任务尚未启动",
-        summary:"在吸乳参数页保留舒适档位的功能认知，但明确告知当前不可设置，避免用户误以为未启动时也能执行校准。",
-        goal:"卡片与左右档位控制同时完整可见；卡片只说明功能和可用条件，不出现运行计时、开始校准或保存结果。",
-        flow:["查看吸乳参数","识别未启动状态","启动吸奶后解锁"],
-        copies:[
-          {state:"默认",title:"舒适档位 · 未启动",copy:"启动吸奶后可设置舒适档位。辅助文案：吸乳模式下，约 1 分钟完成左右侧校准。"},
-          {state:"设备未连接",title:"舒适档位暂不可用",copy:"请先连接左右设备；不展示可点击主按钮。"},
-          {state:"非吸乳模式",title:"仅吸乳模式可设置",copy:"切换到吸乳模式并启动吸奶后，可进行舒适档位校准。"}
-        ],
-        copyNote:"未启动时使用条件说明，不使用“尚未设置”制造可立即操作的误解；不展示顶部运行提示。",
-        interactions:["卡片在未启动状态不响应点击，开始校准按钮不渲染。","用户仍可调节普通左右档位和模式；切换模式后卡片辅助文案随可用条件更新。","点击底部“启动吸奶”成功后，卡片原位切换到 03.2，不新增浮层。"],
-        boundaries:["设备离线时优先展示连接异常，不用舒适档位状态覆盖设备错误。","单侧设备连接时不可开始双侧校准；保留已连接侧的普通档位调节。","从已启动状态结束任务后必须回到未启动文案，不保留运行计时或可操作按钮。"],
-        acceptance:["未启动状态下卡片和两侧圆形档位控制均完整可见。","卡片无可点击校准入口，且不出现运行提示。","启动任务后同一位置无跳动地切换为启动后状态。"]
+        summary:"未启动时不展示舒适档位功能，页面保持普通吸乳参数设置状态。",
+        goal:"不展示舒适档位卡片、占位或提示文案，只保留模式、普通左右档位和“启动吸奶”操作。",
+        flow:["查看吸乳参数","调整普通档位","启动吸奶"],
+        copies:[],
+        copyNote:"未启动页面没有舒适档位相关展示文案。",
+        interactions:["未启动时不渲染舒适档位卡片、提示文案或校准入口。","用户可切换模式并调节普通左右档位。","点击“启动吸奶”成功后进入运行状态，舒适档位卡片才出现。"],
+        boundaries:["设备离线时沿用设备连接异常提示，不增加舒适档位占位状态。","从运行中结束任务后回到未启动页面，并移除舒适档位卡片及其占位高度。"],
+        acceptance:[]
       },
       cardStarted: {
         index:"03.2", type:"卡片状态", title:"舒适档位卡片 · 启动后", id:"M5-C-03-02", module:"舒适档位卡片",
@@ -954,6 +950,7 @@
       document.getElementById('docPrecondition').textContent = page.precondition;
       document.getElementById('docGoal').textContent = page.goal;
       renderFlow(page.flow);
+      document.getElementById('docCopiesSection').hidden = page.copies.length === 0;
       renderCopies(page.copies);
       renderList('docInteractions', page.interactions.slice(0, 3));
       renderList('docBoundaries', page.boundaries.slice(0, 2));
