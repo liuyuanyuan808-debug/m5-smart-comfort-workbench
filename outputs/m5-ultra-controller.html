@@ -162,8 +162,8 @@
         </div>
         <section class="doc-section"><h3>实现效果 <span>EXPECTED RESULT</span></h3><p id="docGoal"></p><div class="doc-flow" id="docFlow"></div></section>
         <section class="doc-section" id="docCopiesSection"><h3>状态与展示文案 <span>STATE & COPY</span></h3><div class="copy-table" id="docCopies"></div></section>
-        <section class="doc-section"><h3>需求交互 <span>INTERACTION</span></h3><ul class="doc-list" id="docInteractions"></ul></section>
-        <section class="doc-section"><h3>边界与异常 <span>EDGE CASES</span></h3><ul class="doc-list" id="docBoundaries"></ul></section>
+        <section class="doc-section" id="docInteractionsSection"><h3>需求交互 <span>INTERACTION</span></h3><ul class="doc-list" id="docInteractions"></ul></section>
+        <section class="doc-section" id="docBoundariesSection"><h3>边界与异常 <span>EDGE CASES</span></h3><ul class="doc-list" id="docBoundaries"></ul></section>
       </div>
     </aside>
   </div>
@@ -776,18 +776,16 @@
       control: {
         index:'02', type:'模式激活', title:'激活模式 · 启动吸奶', id:'M5-C-02', module:'设备与吸乳',
         precondition:'设备概览处于待启动状态，双侧设备已连接',
-        summary:'激活当前选中的吸奶模式并启动设备，展示首次运行反馈，然后衔接到运行中控制。',
-        goal:'进入该节点后使用当前左右档位激活刺激模式并开始吸奶。启动动作只执行一次，随后展示计时、暂停、结束和当前模式提示。',
-        flow:['激活刺激模式','启动双侧吸奶','进入运行中控制'],
+        summary:'启动吸奶后，在设备图上方展示刺激模式提示。',
+        goal:'启动吸奶后，在设备图上方展示提示：“在舒适范围内，试试更有力度的吸力，帮助乳汁更顺畅的开始流出。”',
+        flow:['启动吸奶','展示顶部提示'],
         copies:[
-          {state:'当前模式',title:'Stimulation',copy:'当前选中刺激模式，左右档位沿用启动前设置。'},
-          {state:'顶部提示',title:'刺激模式运行提示',copy:'“在舒适范围内，试试更有力度的吸力，帮助乳汁更顺畅的开始流出。”'},
-          {state:'运行操作',title:'Hold to finish',copy:'启动按钮消失，底部切换为长按结束操作。'}
+          {state:'启动后',title:'顶部提示',copy:'“在舒适范围内，试试更有力度的吸力，帮助乳汁更顺畅的开始流出。”'}
         ],
-        copyNote:'该节点表达一次明确动作：“激活模式并启动吸奶”；不可只改变选中样式而设备仍处于待启动状态。',
-        interactions:['点击节奏选项后，仅更新单一选中态；再次点击当前选项不重置左右档位。','档位范围为 1–9。点击或向上/向下拖动档位控制，每次只变化 1 档，并同步更新数值与位置。','“双侧”开启时，任一侧调节都以相同增量同步另一侧；关闭后保留当时两侧数值。','点击“启动吸奶”后切换为运行中控制，继承所选节奏和左右档位，启动按钮不可重复触发。'],
-        boundaries:['1 档继续降低、9 档继续升高时数值不变化，并反馈“已达最低/最高档位”。','设备断开时档位和节奏控制只读，但保留用户已设置的数值。','快速连续调节不得跳档或出现显示值与设备值不一致。','从运行中页面返回时，不创建第二个任务，也不重置正在运行的计时。'],
-        acceptance:['三种节奏、双侧/分开和 1–9 档边界均可重复操作。','启动后模式、左右档位与运行中页面展示完全一致。','设备断开态不可启动，恢复连接后可沿用断开前设置。']
+        copyNote:'该页面只说明启动后出现的顶部提示。',
+        interactions:[],
+        boundaries:[],
+        acceptance:[]
       },
       cardIdle: {
         index:"03.1", type:"页面状态", title:"吸乳模式 · 未启动", id:"M5-C-03-01", module:"吸乳参数设置",
@@ -943,6 +941,8 @@
       renderFlow(page.flow);
       document.getElementById('docCopiesSection').hidden = page.copies.length === 0;
       renderCopies(page.copies);
+      document.getElementById('docInteractionsSection').hidden = page.interactions.length === 0;
+      document.getElementById('docBoundariesSection').hidden = page.boundaries.length === 0;
       renderList('docInteractions', page.interactions.slice(0, 3));
       renderList('docBoundaries', page.boundaries.slice(0, 2));
       document.querySelector('.requirement-scroll').scrollTop = 0;
